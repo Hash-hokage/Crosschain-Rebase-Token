@@ -114,15 +114,15 @@ contract RebaseToken is ERC20, Ownable, AccessControl {
      * @return True indicating the transfer succeeded.
      */
     function transferFrom(address _sender, address _recipient, uint256 _amount) public override returns (bool) {
-        _mintAccruedInterest(msg.sender);
+        _mintAccruedInterest(_sender);
         _mintAccruedInterest(_recipient);
         if (_amount == type(uint256).max) {
-            _amount = balanceOf(msg.sender);
+            _amount = balanceOf(_sender);
         }
         if (balanceOf(_recipient) == 0) {
-            s_userInterestRates[msg.sender] = s_interestRate;
+            s_userInterestRates[_recipient] = s_interestRate;
         }
-        return super.transfer(_recipient, _amount);
+        return super.transferFrom(_sender, _recipient, _amount);
     }
 
     /**
